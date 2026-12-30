@@ -22,6 +22,8 @@ fieldset { margin: 0 0 20px; padding: 0; border: 0; }
 legend { margin-bottom: 6px; padding: 0; font-weight: 600; }
 fieldset label { display: flex; gap: 8px; align-items: baseline; padding: 3px 0; }
 fieldset label.row { justify-content: space-between; align-items: center; }
+.note { margin: 8px 0 0; color: #5b6b65; font-size: 13px; }
+#courses { max-height: 270px; overflow-y: auto; }
 #days { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 
 button, input[type="time"] {

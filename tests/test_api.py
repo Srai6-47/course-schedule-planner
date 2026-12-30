@@ -1,12 +1,19 @@
+from pathlib import Path
+
 import pytest
 from fastapi.testclient import TestClient
 
+from app import db
 from app.main import app
+
+# Fixed test data, so changing the real course list never breaks these tests.
+TEST_COURSES = Path(__file__).parent / "sample_courses.json"
 
 
 @pytest.fixture
 def client(tmp_path, monkeypatch):
     monkeypatch.setenv("PLANNER_DB", str(tmp_path / "test.db"))
+    monkeypatch.setattr(db, "SEED_FILE", TEST_COURSES)
     with TestClient(app) as client:
         yield client
 

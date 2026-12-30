@@ -8,7 +8,7 @@ from pathlib import Path
 
 from app.models import Course, Meeting, Section
 
-SEED_FILE = Path(__file__).parent / "sample_courses.json"
+SEED_FILE = Path(__file__).parent / "courses.json"
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS course (
@@ -51,7 +51,7 @@ def get_db() -> Iterator[sqlite3.Connection]:
 
 
 def init_db(conn: sqlite3.Connection) -> None:
-    """Create the tables, and load the sample courses if there are none."""
+    """Create the tables, and load courses.json if there are no courses."""
     conn.executescript(SCHEMA)
     if conn.execute("SELECT 1 FROM course LIMIT 1").fetchone():
         return

@@ -43,4 +43,13 @@ pytest
 The number of combinations grows exponentially with the number of courses, so
 the search stops after 5,000 schedules and the response says when that happened.
 
-The included courses are made-up sample data in `app/sample_courses.json`.
+## Course data
+
+`app/courses.json` lists the undergraduate CS lecture courses that Stevens
+Institute of Technology's [2026-2027 catalog](https://stevens.catalog.prod.coursedog.com/courses)
+says it usually offers in spring. **The sections and meeting times are made up**,
+because the public catalog doesn't include them. This is a student project, not
+an official Stevens tool.
+
+Times are minutes after midnight (9:30 AM is 570). The file is only read when
+the database is empty, so delete `planner.db` and restart after editing it.
