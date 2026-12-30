@@ -41,3 +41,11 @@ def test_rank_prefers_fewer_days_then_smaller_gaps():
     small_gap = [section("A3", ("Mon", 540, 600)), section("B3", ("Mon", 610, 670))]
     ranked = rank([two_days, big_gap, small_gap])
     assert [r.sections[0].id for r in ranked] == ["A3", "A2", "A1"]
+
+
+def test_break_blocks_overlapping_classes_only():
+    lunch = Constraints(break_start=720, break_end=780)
+    assert not is_allowed(section("A1", ("Mon", 700, 730)), lunch)
+    assert not is_allowed(section("A1", ("Mon", 690, 800)), lunch)
+    assert is_allowed(section("A1", ("Mon", 660, 720)), lunch)
+    assert is_allowed(section("A1", ("Mon", 780, 840)), lunch)

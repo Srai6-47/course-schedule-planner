@@ -17,6 +17,12 @@ def is_allowed(section: Section, constraints: Constraints) -> bool:
             return False
         if constraints.latest_end is not None and meeting.end > constraints.latest_end:
             return False
+        if (
+            constraints.break_start is not None
+            and meeting.start < constraints.break_end
+            and constraints.break_start < meeting.end
+        ):
+            return False
     return True
 
 

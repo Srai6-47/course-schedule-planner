@@ -142,6 +142,9 @@ async function findSchedules(event) {
   const courseCodes = checkedValues("course");
   if (!courseCodes.length) return showMessage("Pick at least one course.");
   if (courseCodes.length > 8) return showMessage("Pick at most 8 courses.");
+  if (!$("break-start").value !== !$("break-end").value) {
+    return showMessage("Set both the start and the end of your break.");
+  }
 
   try {
     const response = await fetch("/api/schedules", {
@@ -154,6 +157,8 @@ async function findSchedules(event) {
           earliest_start: toMinutes($("earliest").value),
           latest_end: toMinutes($("latest").value),
           days_off: checkedValues("day"),
+          break_start: toMinutes($("break-start").value),
+          break_end: toMinutes($("break-end").value),
         },
       }),
     });

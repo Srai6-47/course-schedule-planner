@@ -45,6 +45,16 @@ class Constraints(BaseModel):
     earliest_start: int | None = Field(default=None, ge=0, le=MINUTES_PER_DAY)
     latest_end: int | None = Field(default=None, ge=0, le=MINUTES_PER_DAY)
     days_off: list[Day] = []
+    break_start: int | None = Field(default=None, ge=0, le=MINUTES_PER_DAY)
+    break_end: int | None = Field(default=None, ge=0, le=MINUTES_PER_DAY)
+
+    @model_validator(mode="after")
+    def break_is_complete(self) -> "Constraints":
+        if (self.break_start is None) != (self.break_end is None):
+            raise ValueError("a break needs both a start and an end")
+        if self.break_start is not None and self.break_end <= self.break_start:
+            raise ValueError("a break must end after it starts")
+        return self
 
 
 class ScheduleRequest(BaseModel):
