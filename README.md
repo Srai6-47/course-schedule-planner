@@ -3,6 +3,8 @@
 Pick your courses and limits, and get every conflict-free schedule, ranked by
 fewest days on campus and then least idle time between classes.
 
+![A weekly schedule found by the planner](docs/screenshot.png)
+
 ## Run it
 
 Needs Python 3.11 or newer.
