@@ -9,6 +9,7 @@ from typing import Literal
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 Day = Literal["Mon", "Tue", "Wed", "Thu", "Fri"]
+Term = Literal["Fall", "Spring"]
 
 MINUTES_PER_DAY = 24 * 60
 
@@ -35,6 +36,7 @@ class Section(BaseModel):
 class Course(BaseModel):
     code: str
     title: str
+    terms: list[Term]  # semesters the course usually runs in
 
 
 class Constraints(BaseModel):

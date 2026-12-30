@@ -1,6 +1,6 @@
 # Course Schedule Planner
 
-Pick your courses and limits, and get every conflict-free schedule, ranked by
+Pick a semester, your courses and your limits, and get every conflict-free schedule, ranked by
 fewest days on campus and then least idle time between classes.
 
 ![A weekly schedule found by the planner](docs/screenshot.png)
@@ -47,7 +47,7 @@ the search stops after 5,000 schedules and the response says when that happened.
 
 `app/courses.json` lists the undergraduate CS lecture courses that Stevens
 Institute of Technology's [2026-2027 catalog](https://stevens.catalog.prod.coursedog.com/courses)
-says it usually offers in spring. **The sections and meeting times are made up**,
+says it usually offers in fall, spring or both. **The sections and meeting times are made up**,
 because the public catalog doesn't include them. This is a student project, not
 an official Stevens tool.
 

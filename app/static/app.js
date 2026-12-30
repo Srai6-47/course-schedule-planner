@@ -3,6 +3,7 @@ const COLORS = ["#17614a", "#2b5c9e", "#9a4a1c", "#75408f", "#9b2f4d", "#4f6219"
 const PIXELS_PER_MINUTE = 0.8;
 
 const $ = (id) => document.getElementById(id);
+let courses = [];
 let schedules = [];
 let current = 0;
 
@@ -26,6 +27,24 @@ function addCheckbox(parent, name, value, text) {
 
 function checkedValues(name) {
   return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((i) => i.value);
+}
+
+// Show only the chosen semester's courses, keeping any that are still ticked.
+function showCourses() {
+  const ticked = checkedValues("course");
+  $("courses").replaceChildren();
+  for (const course of courses.filter((c) => c.terms.includes($("term").value))) {
+    addCheckbox($("courses"), "course", course.code, `${course.code} ${course.title}`);
+  }
+  document.querySelectorAll('input[name="course"]').forEach((input) => {
+    input.checked = ticked.includes(input.value);
+  });
+}
+
+function changeTerm() {
+  showCourses();
+  $("viewer").hidden = true;
+  showMessage("Pick your courses, then find schedules that fit.");
 }
 
 function toMinutes(time) {
@@ -168,12 +187,13 @@ async function findSchedules(event) {
 
 async function start() {
   DAYS.forEach((day) => addCheckbox($("days"), "day", day, day));
+  $("term").addEventListener("change", changeTerm);
   $("form").addEventListener("submit", findSchedules);
   $("prev").addEventListener("click", () => { current--; showSchedule(); });
   $("next").addEventListener("click", () => { current++; showSchedule(); });
   try {
-    const courses = await (await fetch("/api/courses")).json();
-    courses.forEach((c) => addCheckbox($("courses"), "course", c.code, `${c.code} ${c.title}`));
+    courses = await (await fetch("/api/courses")).json();
+    showCourses();
   } catch {
     showMessage("Couldn't load the courses. Is the server running?");
   }

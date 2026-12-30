@@ -22,11 +22,14 @@ fieldset { margin: 0 0 20px; padding: 0; border: 0; }
 legend { margin-bottom: 6px; padding: 0; font-weight: 600; }
 fieldset label { display: flex; gap: 8px; align-items: baseline; padding: 3px 0; }
 fieldset label.row { justify-content: space-between; align-items: center; }
+select { width: 100%; }
+.semester { display: block; margin-bottom: 20px; font-weight: 600; }
+.semester select { margin-top: 6px; font-weight: 400; }
 .note { margin: 8px 0 0; color: #5b6b65; font-size: 13px; }
 #courses { max-height: 270px; overflow-y: auto; }
 #days { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 
-button, input[type="time"] {
+button, select, input[type="time"] {
   padding: 7px 12px;
   border: 1px solid #aab8b2;
   border-radius: 6px;

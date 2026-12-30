@@ -1,33 +1,33 @@
 [
-  {"code": "CS 201", "title": "Data Structures", "sections": [
+  {"code": "CS 201", "title": "Data Structures", "terms": ["Fall", "Spring"], "sections": [
     {"id": "CS201-A", "instructor": "Rivera", "days": ["Mon", "Wed"], "start": 540, "end": 615},
     {"id": "CS201-B", "instructor": "Okafor", "days": ["Tue", "Thu"], "start": 660, "end": 735},
     {"id": "CS201-C", "instructor": "Rivera", "days": ["Mon", "Wed"], "start": 840, "end": 915}
   ]},
-  {"code": "CS 310", "title": "Algorithms", "sections": [
+  {"code": "CS 310", "title": "Algorithms", "terms": ["Fall"], "sections": [
     {"id": "CS310-A", "instructor": "Lindqvist", "days": ["Mon", "Wed"], "start": 570, "end": 645},
     {"id": "CS310-B", "instructor": "Lindqvist", "days": ["Tue", "Thu"], "start": 780, "end": 855},
     {"id": "CS310-C", "instructor": "Haddad", "days": ["Fri"], "start": 600, "end": 750}
   ]},
-  {"code": "CS 340", "title": "Operating Systems", "sections": [
+  {"code": "CS 340", "title": "Operating Systems", "terms": ["Fall", "Spring"], "sections": [
     {"id": "CS340-A", "instructor": "Moreau", "days": ["Tue", "Thu"], "start": 570, "end": 645},
     {"id": "CS340-B", "instructor": "Moreau", "days": ["Mon", "Wed"], "start": 660, "end": 735}
   ]},
-  {"code": "CS 360", "title": "Databases", "sections": [
+  {"code": "CS 360", "title": "Databases", "terms": ["Fall", "Spring"], "sections": [
     {"id": "CS360-A", "instructor": "Tanaka", "days": ["Tue", "Thu"], "start": 735, "end": 810},
     {"id": "CS360-B", "instructor": "Tanaka", "days": ["Mon", "Wed"], "start": 930, "end": 1005},
     {"id": "CS360-W", "instructor": "Bello", "days": [], "start": 0, "end": 0}
   ]},
-  {"code": "MA 222", "title": "Probability and Statistics", "sections": [
+  {"code": "MA 222", "title": "Probability and Statistics", "terms": ["Fall", "Spring"], "sections": [
     {"id": "MA222-A", "instructor": "Novak", "days": ["Mon", "Wed", "Fri"], "start": 480, "end": 530},
     {"id": "MA222-B", "instructor": "Novak", "days": ["Mon", "Wed", "Fri"], "start": 720, "end": 770},
     {"id": "MA222-C", "instructor": "Castillo", "days": ["Tue", "Thu"], "start": 930, "end": 1005}
   ]},
-  {"code": "PH 111", "title": "Physics I", "sections": [
+  {"code": "PH 111", "title": "Physics I", "terms": ["Fall", "Spring"], "sections": [
     {"id": "PH111-A", "instructor": "Eriksen", "days": ["Tue", "Thu"], "start": 480, "end": 555},
     {"id": "PH111-B", "instructor": "Eriksen", "days": ["Mon", "Wed"], "start": 780, "end": 855}
   ]},
-  {"code": "HU 150", "title": "Technical Writing", "sections": [
+  {"code": "HU 150", "title": "Technical Writing", "terms": ["Fall", "Spring"], "sections": [
     {"id": "HU150-A", "instructor": "Brooks", "days": ["Fri"], "start": 780, "end": 930},
     {"id": "HU150-B", "instructor": "Brooks", "days": ["Wed"], "start": 1080, "end": 1230}
   ]}

@@ -1,70 +1,95 @@
 [
-  {"code": "CS 115", "title": "Introduction to Computer Science", "sections": [
+  {"code": "CS 105", "title": "Introduction to Scientific Computing", "terms": ["Fall"], "sections": [
+    {"id": "CS105-A", "instructor": "TBA", "days": ["Mon", "Wed"], "start": 540, "end": 615},
+    {"id": "CS105-B", "instructor": "TBA", "days": ["Tue", "Thu"], "start": 780, "end": 855}
+  ]},
+  {"code": "CS 115", "title": "Introduction to Computer Science", "terms": ["Fall", "Spring"], "sections": [
     {"id": "CS115-A", "instructor": "TBA", "days": ["Mon", "Wed"], "start": 540, "end": 615},
     {"id": "CS115-B", "instructor": "TBA", "days": ["Tue", "Thu"], "start": 570, "end": 645},
     {"id": "CS115-C", "instructor": "TBA", "days": ["Tue", "Thu"], "start": 780, "end": 855}
   ]},
-  {"code": "CS 135", "title": "Discrete Structures", "sections": [
+  {"code": "CS 135", "title": "Discrete Structures", "terms": ["Fall", "Spring"], "sections": [
     {"id": "CS135-A", "instructor": "TBA", "days": ["Mon", "Wed"], "start": 660, "end": 735},
     {"id": "CS135-B", "instructor": "TBA", "days": ["Tue", "Thu"], "start": 660, "end": 735},
     {"id": "CS135-C", "instructor": "TBA", "days": ["Tue", "Thu"], "start": 870, "end": 945}
   ]},
-  {"code": "CS 284", "title": "Data Structures", "sections": [
+  {"code": "CS 146", "title": "Introduction to Web Programming and Project Development", "terms": ["Fall"], "sections": [
+    {"id": "CS146-A", "instructor": "TBA", "days": ["Tue", "Thu"], "start": 660, "end": 735},
+    {"id": "CS146-B", "instructor": "TBA", "days": ["Mon", "Wed"], "start": 930, "end": 1005}
+  ]},
+  {"code": "CS 284", "title": "Data Structures", "terms": ["Fall", "Spring"], "sections": [
     {"id": "CS284-A", "instructor": "TBA", "days": ["Mon", "Wed"], "start": 840, "end": 915},
     {"id": "CS284-B", "instructor": "TBA", "days": ["Tue", "Thu"], "start": 570, "end": 645},
     {"id": "CS284-C", "instructor": "TBA", "days": ["Fri"], "start": 600, "end": 750}
   ]},
-  {"code": "CS 346", "title": "Web Programming", "sections": [
+  {"code": "CS 306", "title": "Introduction to IT Security", "terms": ["Fall"], "sections": [
+    {"id": "CS306-A", "instructor": "TBA", "days": ["Mon", "Wed"], "start": 660, "end": 735},
+    {"id": "CS306-B", "instructor": "TBA", "days": ["Tue", "Thu"], "start": 870, "end": 945}
+  ]},
+  {"code": "CS 334", "title": "Theory of Computation", "terms": ["Fall"], "sections": [
+    {"id": "CS334-A", "instructor": "TBA", "days": ["Mon", "Wed"], "start": 840, "end": 915},
+    {"id": "CS334-B", "instructor": "TBA", "days": ["Tue", "Thu"], "start": 570, "end": 645}
+  ]},
+  {"code": "CS 346", "title": "Web Programming", "terms": ["Fall", "Spring"], "sections": [
     {"id": "CS346-A", "instructor": "TBA", "days": ["Mon", "Wed"], "start": 660, "end": 735},
     {"id": "CS346-B", "instructor": "TBA", "days": ["Tue", "Thu"], "start": 930, "end": 1005},
     {"id": "CS346-C", "instructor": "TBA", "days": ["Fri"], "start": 780, "end": 930}
   ]},
-  {"code": "CS 347", "title": "Software Development Process", "sections": [
+  {"code": "CS 347", "title": "Software Development Process", "terms": ["Spring"], "sections": [
     {"id": "CS347-A", "instructor": "TBA", "days": ["Mon", "Wed"], "start": 540, "end": 615},
     {"id": "CS347-B", "instructor": "TBA", "days": ["Tue", "Thu"], "start": 660, "end": 735},
     {"id": "CS347-C", "instructor": "TBA", "days": ["Tue", "Thu"], "start": 870, "end": 945}
   ]},
-  {"code": "CS 367", "title": "Introduction to Artificial Intelligence", "sections": [
+  {"code": "CS 367", "title": "Introduction to Artificial Intelligence", "terms": ["Fall", "Spring"], "sections": [
     {"id": "CS367-A", "instructor": "TBA", "days": ["Mon", "Wed"], "start": 930, "end": 1005},
     {"id": "CS367-B", "instructor": "TBA", "days": ["Tue", "Thu"], "start": 780, "end": 855}
   ]},
-  {"code": "CS 368", "title": "Data Management and Privacy in AI", "sections": [
+  {"code": "CS 368", "title": "Data Management and Privacy in AI", "terms": ["Fall", "Spring"], "sections": [
     {"id": "CS368-A", "instructor": "TBA", "days": ["Mon", "Wed"], "start": 750, "end": 825},
     {"id": "CS368-B", "instructor": "TBA", "days": ["Fri"], "start": 600, "end": 750}
   ]},
-  {"code": "CS 385", "title": "Algorithms", "sections": [
+  {"code": "CS 382", "title": "Computer Architecture and Organization", "terms": ["Fall"], "sections": [
+    {"id": "CS382-A", "instructor": "TBA", "days": ["Tue", "Thu"], "start": 660, "end": 735},
+    {"id": "CS382-B", "instructor": "TBA", "days": ["Mon", "Wed"], "start": 750, "end": 825},
+    {"id": "CS382-C", "instructor": "TBA", "days": ["Fri"], "start": 600, "end": 750}
+  ]},
+  {"code": "CS 385", "title": "Algorithms", "terms": ["Fall", "Spring"], "sections": [
     {"id": "CS385-A", "instructor": "TBA", "days": ["Mon", "Wed"], "start": 540, "end": 615},
     {"id": "CS385-B", "instructor": "TBA", "days": ["Mon", "Wed"], "start": 840, "end": 915},
     {"id": "CS385-C", "instructor": "TBA", "days": ["Tue", "Thu"], "start": 930, "end": 1005}
   ]},
-  {"code": "CS 392", "title": "Systems Programming", "sections": [
+  {"code": "CS 392", "title": "Systems Programming", "terms": ["Spring"], "sections": [
     {"id": "CS392-A", "instructor": "TBA", "days": ["Mon", "Wed"], "start": 660, "end": 735},
     {"id": "CS392-B", "instructor": "TBA", "days": ["Tue", "Thu"], "start": 780, "end": 855},
     {"id": "CS392-C", "instructor": "TBA", "days": ["Tue", "Thu"], "start": 870, "end": 945}
   ]},
-  {"code": "CS 396", "title": "Security, Privacy and Society", "sections": [
+  {"code": "CS 396", "title": "Security, Privacy and Society", "terms": ["Fall", "Spring"], "sections": [
     {"id": "CS396-A", "instructor": "TBA", "days": ["Tue", "Thu"], "start": 570, "end": 645},
     {"id": "CS396-B", "instructor": "TBA", "days": ["Tue", "Thu"], "start": 660, "end": 735},
     {"id": "CS396-C", "instructor": "TBA", "days": ["Mon", "Wed"], "start": 750, "end": 825}
   ]},
-  {"code": "CS 442", "title": "Database Management Systems", "sections": [
+  {"code": "CS 442", "title": "Database Management Systems", "terms": ["Fall", "Spring"], "sections": [
     {"id": "CS442-A", "instructor": "TBA", "days": ["Mon", "Wed"], "start": 930, "end": 1005},
     {"id": "CS442-B", "instructor": "TBA", "days": ["Tue", "Thu"], "start": 660, "end": 735},
     {"id": "CS442-C", "instructor": "TBA", "days": ["Fri"], "start": 780, "end": 930}
   ]},
-  {"code": "CS 456", "title": "Mathematical Foundations of Machine Learning", "sections": [
+  {"code": "CS 456", "title": "Mathematical Foundations of Machine Learning", "terms": ["Fall", "Spring"], "sections": [
     {"id": "CS456-A", "instructor": "TBA", "days": ["Mon", "Wed"], "start": 840, "end": 915},
     {"id": "CS456-B", "instructor": "TBA", "days": ["Tue", "Thu"], "start": 930, "end": 1005}
   ]},
-  {"code": "CS 488", "title": "Computer Architecture", "sections": [
+  {"code": "CS 485", "title": "Societal Impact of Information Technologies", "terms": ["Fall"], "sections": [
+    {"id": "CS485-A", "instructor": "TBA", "days": ["Wed"], "start": 930, "end": 980},
+    {"id": "CS485-B", "instructor": "TBA", "days": ["Fri"], "start": 780, "end": 830}
+  ]},
+  {"code": "CS 488", "title": "Computer Architecture", "terms": ["Spring"], "sections": [
     {"id": "CS488-A", "instructor": "TBA", "days": ["Mon", "Wed"], "start": 540, "end": 615},
     {"id": "CS488-B", "instructor": "TBA", "days": ["Tue", "Thu"], "start": 570, "end": 645}
   ]},
-  {"code": "CS 492", "title": "Operating Systems", "sections": [
+  {"code": "CS 492", "title": "Operating Systems", "terms": ["Spring"], "sections": [
     {"id": "CS492-A", "instructor": "TBA", "days": ["Mon", "Wed"], "start": 660, "end": 735},
     {"id": "CS492-B", "instructor": "TBA", "days": ["Tue", "Thu"], "start": 780, "end": 855}
   ]},
-  {"code": "CS 496", "title": "Principles of Programming Languages", "sections": [
+  {"code": "CS 496", "title": "Principles of Programming Languages", "terms": ["Fall", "Spring"], "sections": [
     {"id": "CS496-A", "instructor": "TBA", "days": ["Mon", "Wed"], "start": 750, "end": 825},
     {"id": "CS496-B", "instructor": "TBA", "days": ["Tue", "Thu"], "start": 570, "end": 645},
     {"id": "CS496-C", "instructor": "TBA", "days": ["Fri"], "start": 600, "end": 750}

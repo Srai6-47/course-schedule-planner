@@ -13,7 +13,8 @@ SEED_FILE = Path(__file__).parent / "courses.json"
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS course (
     code  TEXT PRIMARY KEY,
-    title TEXT NOT NULL
+    title TEXT NOT NULL,
+    terms TEXT NOT NULL  -- comma-separated, such as "Fall,Spring"
 );
 CREATE TABLE IF NOT EXISTS section (
     id          TEXT PRIMARY KEY,
@@ -59,7 +60,8 @@ def init_db(conn: sqlite3.Connection) -> None:
     with conn:  # one transaction: load everything or nothing
         for course in json.loads(SEED_FILE.read_text()):
             conn.execute(
-                "INSERT INTO course VALUES (?, ?)", (course["code"], course["title"])
+                "INSERT INTO course VALUES (?, ?, ?)",
+                (course["code"], course["title"], ",".join(course["terms"])),
             )
             for section in course["sections"]:
                 conn.execute(
@@ -74,8 +76,11 @@ def init_db(conn: sqlite3.Connection) -> None:
 
 
 def list_courses(conn: sqlite3.Connection) -> list[Course]:
-    rows = conn.execute("SELECT code, title FROM course ORDER BY code")
-    return [Course(**row) for row in rows]
+    rows = conn.execute("SELECT code, title, terms FROM course ORDER BY code")
+    return [
+        Course(code=row["code"], title=row["title"], terms=row["terms"].split(","))
+        for row in rows
+    ]
 
 
 def course_exists(conn: sqlite3.Connection, code: str) -> bool:

@@ -20,7 +20,7 @@ def client(tmp_path, monkeypatch):
 
 def test_lists_sample_courses(client):
     courses = client.get("/api/courses").json()
-    assert {"code": "CS 310", "title": "Algorithms"} in courses
+    assert {"code": "CS 310", "title": "Algorithms", "terms": ["Fall"]} in courses
 
 
 def test_serves_the_page(client):
