@@ -243,7 +243,7 @@ async function findSchedules(event) {
       return showMessage(`No section fits your limits for: ${data.blocked_courses.join(", ")}.`);
     }
     if (!data.schedules.length) {
-      return showMessage("These courses always overlap. Try dropping one or loosening a limit.");
+      return showMessage("No schedule works with these choices. Try dropping a course or loosening a limit.");
     }
 
     schedules = data.schedules;

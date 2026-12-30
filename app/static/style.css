@@ -28,7 +28,7 @@ select { width: 100%; }
 #courses { max-height: 270px; overflow-y: auto; }
 #days, #own-days { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 
-button, select, input[type="time"] {
+button, select, input[type="text"], input[type="time"] {
   padding: 7px 12px;
   border: 1px solid #aab8b2;
   border-radius: 6px;
