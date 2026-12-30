@@ -4,7 +4,7 @@
     {"id": "CS201-B", "instructor": "Okafor", "days": ["Tue", "Thu"], "start": 660, "end": 735},
     {"id": "CS201-C", "instructor": "Rivera", "days": ["Mon", "Wed"], "start": 840, "end": 915}
   ]},
-  {"code": "CS 310", "title": "Algorithms", "terms": ["Fall"], "sections": [
+  {"code": "CS 310", "title": "Algorithms", "terms": ["Fall", "Spring"], "sections": [
     {"id": "CS310-A", "instructor": "Lindqvist", "days": ["Mon", "Wed"], "start": 570, "end": 645},
     {"id": "CS310-B", "instructor": "Lindqvist", "days": ["Tue", "Thu"], "start": 780, "end": 855},
     {"id": "CS310-C", "instructor": "Haddad", "days": ["Fri"], "start": 600, "end": 750}
@@ -23,7 +23,7 @@
     {"id": "MA222-B", "instructor": "Novak", "days": ["Mon", "Wed", "Fri"], "start": 720, "end": 770},
     {"id": "MA222-C", "instructor": "Castillo", "days": ["Tue", "Thu"], "start": 930, "end": 1005}
   ]},
-  {"code": "PH 111", "title": "Physics I", "terms": ["Fall", "Spring"], "sections": [
+  {"code": "PH 111", "title": "Physics I", "terms": ["Fall"], "sections": [
     {"id": "PH111-A", "instructor": "Eriksen", "days": ["Tue", "Thu"], "start": 480, "end": 555},
     {"id": "PH111-B", "instructor": "Eriksen", "days": ["Mon", "Wed"], "start": 780, "end": 855}
   ]},

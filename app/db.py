@@ -11,24 +11,27 @@ from app.models import Course, Meeting, Section
 SEED_FILE = Path(__file__).parent / "courses.json"
 
 SCHEMA = """
-CREATE TABLE IF NOT EXISTS course (
+DROP TABLE IF EXISTS meeting;
+DROP TABLE IF EXISTS section;
+DROP TABLE IF EXISTS course;
+CREATE TABLE course (
     code  TEXT PRIMARY KEY,
     title TEXT NOT NULL,
     terms TEXT NOT NULL  -- comma-separated, such as "Fall,Spring"
 );
-CREATE TABLE IF NOT EXISTS section (
+CREATE TABLE section (
     id          TEXT PRIMARY KEY,
     course_code TEXT NOT NULL REFERENCES course(code),
     instructor  TEXT NOT NULL
 );
-CREATE TABLE IF NOT EXISTS meeting (
+CREATE TABLE meeting (
     section_id TEXT NOT NULL REFERENCES section(id),
     day        TEXT NOT NULL,
     start_min  INTEGER NOT NULL,
     end_min    INTEGER NOT NULL
 );
-CREATE INDEX IF NOT EXISTS section_by_course ON section(course_code);
-CREATE INDEX IF NOT EXISTS meeting_by_section ON meeting(section_id);
+CREATE INDEX section_by_course ON section(course_code);
+CREATE INDEX meeting_by_section ON meeting(section_id);
 """
 
 
@@ -52,11 +55,8 @@ def get_db() -> Iterator[sqlite3.Connection]:
 
 
 def init_db(conn: sqlite3.Connection) -> None:
-    """Create the tables, and load courses.json if there are no courses."""
+    """Rebuild the database from courses.json, so edits to it always show up."""
     conn.executescript(SCHEMA)
-    if conn.execute("SELECT 1 FROM course LIMIT 1").fetchone():
-        return
-
     with conn:  # one transaction: load everything or nothing
         for course in json.loads(SEED_FILE.read_text()):
             conn.execute(
@@ -83,9 +83,9 @@ def list_courses(conn: sqlite3.Connection) -> list[Course]:
     ]
 
 
-def course_exists(conn: sqlite3.Connection, code: str) -> bool:
-    row = conn.execute("SELECT 1 FROM course WHERE code = ?", (code,)).fetchone()
-    return row is not None
+def is_offered(conn: sqlite3.Connection, code: str, term: str) -> bool:
+    row = conn.execute("SELECT terms FROM course WHERE code = ?", (code,)).fetchone()
+    return row is not None and term in row["terms"].split(",")
 
 
 def sections_for(conn: sqlite3.Connection, code: str) -> list[Section]:

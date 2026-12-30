@@ -89,7 +89,7 @@
     {"id": "CS492-A", "instructor": "TBA", "days": ["Mon", "Wed"], "start": 660, "end": 735},
     {"id": "CS492-B", "instructor": "TBA", "days": ["Tue", "Thu"], "start": 780, "end": 855}
   ]},
-  {"code": "CS 496", "title": "Principles of Programming Languages", "terms": ["Fall", "Spring"], "sections": [
+  {"code": "CS 496", "title": "Principles of Programming Languages", "terms": ["Spring"], "sections": [
     {"id": "CS496-A", "instructor": "TBA", "days": ["Mon", "Wed"], "start": 750, "end": 825},
     {"id": "CS496-B", "instructor": "TBA", "days": ["Tue", "Thu"], "start": 570, "end": 645},
     {"id": "CS496-C", "instructor": "TBA", "days": ["Fri"], "start": 600, "end": 750}

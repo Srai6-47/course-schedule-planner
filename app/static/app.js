@@ -141,6 +141,7 @@ async function findSchedules(event) {
   $("viewer").hidden = true;
   const courseCodes = checkedValues("course");
   if (!courseCodes.length) return showMessage("Pick at least one course.");
+  if (courseCodes.length > 8) return showMessage("Pick at most 8 courses.");
 
   try {
     const response = await fetch("/api/schedules", {
@@ -148,6 +149,7 @@ async function findSchedules(event) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         course_codes: courseCodes,
+        term: $("term").value,
         constraints: {
           earliest_start: toMinutes($("earliest").value),
           latest_end: toMinutes($("latest").value),

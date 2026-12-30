@@ -43,8 +43,8 @@ def create_schedules(request: ScheduleRequest, conn: Database) -> ScheduleRespon
     options = []
     blocked = []
     for code in request.course_codes:
-        if not db.course_exists(conn, code):
-            raise HTTPException(404, f"Unknown course: {code}")
+        if not db.is_offered(conn, code, request.term):
+            raise HTTPException(404, f"{code} is not listed for {request.term}")
         allowed = [
             section
             for section in db.sections_for(conn, code)
