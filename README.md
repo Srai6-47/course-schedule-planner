@@ -3,9 +3,6 @@
 Pick your courses and limits, and get every conflict-free schedule, ranked by
 fewest days on campus and then least idle time between classes.
 
-**Status:** in progress. The API, storage, ranking and page work. The scheduling
-algorithm in `app/scheduler.py` is being written.
-
 ## Run it
 
 Needs Python 3.11 or newer.
@@ -36,7 +33,9 @@ pytest
 
 1. `app/db.py` loads each chosen course's sections from SQLite.
 2. `app/ranking.py` drops sections that break the student's limits.
-3. `app/scheduler.py` searches for combinations with no time conflicts.
+3. `app/scheduler.py` runs a backtracking search. It picks one section per course
+   and abandons a partial schedule as soon as two sections overlap, instead of
+   building every combination and checking it afterwards.
 4. `app/ranking.py` sorts the results, and `app/main.py` returns the best 50.
 
 The number of combinations grows exponentially with the number of courses, so

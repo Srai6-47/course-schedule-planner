@@ -42,7 +42,6 @@ def test_reports_courses_blocked_by_constraints(client):
     assert response.json()["blocked_courses"] == ["CS 340"]
 
 
-# This one needs your scheduler to work.
 def test_returns_ranked_conflict_free_schedules(client):
     response = client.post(
         "/api/schedules", json={"course_codes": ["CS 201", "CS 310"]}

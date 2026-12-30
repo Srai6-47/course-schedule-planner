@@ -20,7 +20,7 @@ def ids(schedules):
     return sorted([s.id for s in schedule] for schedule in schedules)
 
 
-# Step 1: sections_conflict
+# sections_conflict
 
 
 def test_partial_overlap_conflicts():
@@ -62,7 +62,7 @@ def test_online_section_never_conflicts():
     assert sections_conflict(a, b) is False
 
 
-# Step 2: generate_schedules
+# generate_schedules
 
 
 def test_docstring_example():

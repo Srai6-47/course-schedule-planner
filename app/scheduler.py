@@ -1,8 +1,4 @@
-"""The core scheduling algorithm.
-
-Run `pytest tests/test_scheduler.py` as you work. The tests are in the same
-order as the two functions below.
-"""
+"""The core scheduling algorithm: a backtracking search over course sections."""
 
 from app.models import Section
 
@@ -10,12 +6,16 @@ from app.models import Section
 def sections_conflict(a: Section, b: Section) -> bool:
     """Return True if the two sections have meetings that overlap.
 
-    Meetings overlap when they share a day and some span of time. Back-to-back
-    meetings (one ends at 600, the other starts at 600) do NOT conflict.
-    A section with no meetings never conflicts with anything.
+    Back-to-back meetings (one ends at 600, the other starts at 600) do not
+    conflict. A section with no meetings never conflicts with anything.
     """
-    # TODO(step 1): compare every meeting of `a` with every meeting of `b`.
-    raise NotImplementedError("sections_conflict is not written yet")
+    for x in a.meetings:
+        for y in b.meetings:
+            # Two ranges miss each other only if one ends before the other
+            # starts. They overlap when neither of those is true.
+            if x.day == y.day and x.start < y.end and y.start < x.end:
+                return True
+    return False
 
 
 def generate_schedules(
@@ -27,12 +27,25 @@ def generate_schedules(
     A schedule takes exactly one section from each course, in the same order
     as `options`. If any course has no sections, there are no schedules.
 
-    Example: with options [[A1, A2], [B1]], where A1 conflicts with B1, the
-    result is [[A2, B1]].
+    Schedules are built one course at a time. A section that conflicts with an
+    earlier pick is skipped at once, which rules out every combination that
+    contains both without ever building them.
     """
-    # TODO(step 2): use backtracking. Build a schedule one course at a time:
-    #   - If you have picked a section for every course, save a COPY of the picks.
-    #   - Otherwise try each section of the next course. Skip it if it conflicts
-    #     with something already picked. If not, pick it, recurse, then un-pick it.
-    #   - Stop everything once `limit` schedules are saved.
-    raise NotImplementedError("generate_schedules is not written yet")
+    schedules: list[list[Section]] = []
+    picked: list[Section] = []
+
+    def search(course_index: int) -> None:
+        if course_index == len(options):
+            schedules.append(picked.copy())  # copy: `picked` keeps changing
+            return
+        for section in options[course_index]:
+            if len(schedules) >= limit:
+                return
+            if any(sections_conflict(section, other) for other in picked):
+                continue
+            picked.append(section)
+            search(course_index + 1)
+            picked.pop()
+
+    search(0)
+    return schedules
