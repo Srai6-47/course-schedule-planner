@@ -79,3 +79,29 @@ def test_shipped_course_file_loads(tmp_path, monkeypatch):
     with TestClient(app) as client:
         courses = client.get("/api/courses").json()
     assert {"code": "CS 334", "title": "Theory of Computation", "terms": ["Fall"]} in courses
+
+
+def test_custom_sections_replace_stored_ones(client):
+    own = {
+        "id": "CS201-Z",
+        "course_code": "CS 201",
+        "instructor": "",
+        "meetings": [
+            {"day": "Mon", "start": 540, "end": 600},
+            {"day": "Fri", "start": 900, "end": 950},
+        ],
+    }
+    body = client.post(
+        "/api/schedules",
+        json={"term": "Spring", "course_codes": ["CS 201"], "custom_sections": [own]},
+    ).json()
+    assert [s["sections"] for s in body["schedules"]] == [[own]]
+
+
+def test_custom_sections_allow_courses_outside_the_catalog(client):
+    own = {"id": "XX999-A", "course_code": "XX 999", "instructor": "", "meetings": []}
+    response = client.post(
+        "/api/schedules",
+        json={"term": "Fall", "course_codes": ["XX 999"], "custom_sections": [own]},
+    )
+    assert response.json()["total_found"] == 1

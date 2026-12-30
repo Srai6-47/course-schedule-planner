@@ -4,6 +4,7 @@ const PIXELS_PER_MINUTE = 0.8;
 
 const $ = (id) => document.getElementById(id);
 let courses = [];
+let ownSections = loadOwnSections();
 let schedules = [];
 let current = 0;
 
@@ -31,14 +32,81 @@ function checkedValues(name) {
 
 // Show only the chosen semester's courses, keeping any that are still ticked.
 function showCourses() {
-  const ticked = checkedValues("course");
+  const checked = checkedValues("course");
+  const own = new Set(ownSections.map((section) => section.course_code));
+  const offered = courses.filter(
+    (course) => course.terms.includes($("term").value) || own.has(course.code)
+  );
+  const extra = [...own]
+    .filter((code) => !courses.some((course) => course.code === code))
+    .sort()
+    .map((code) => ({ code, title: "(added by you)" }));
+
   $("courses").replaceChildren();
-  for (const course of courses.filter((c) => c.terms.includes($("term").value))) {
-    addCheckbox($("courses"), "course", course.code, `${course.code} ${course.title}`);
-  }
+  [...offered, ...extra].forEach((c) =>
+    addCheckbox($("courses"), "course", c.code, `${c.code} ${c.title}`)
+  );
   document.querySelectorAll('input[name="course"]').forEach((input) => {
-    input.checked = ticked.includes(input.value);
+    input.checked = checked.includes(input.value);
   });
+}
+
+function loadOwnSections() {
+  try {
+    return JSON.parse(localStorage.getItem("ownSections")) || [];
+  } catch {
+    return []; // storage can be blocked or hold bad data
+  }
+}
+
+function saveOwnSections() {
+  try {
+    localStorage.setItem("ownSections", JSON.stringify(ownSections));
+  } catch {
+    // The times still work until the page is closed.
+  }
+  showOwnSections();
+  showCourses();
+}
+
+function showOwnSections() {
+  $("own-list").replaceChildren(
+    ...ownSections.map((section) => {
+      const item = element("li");
+      const remove = element("button", "", "Remove");
+      remove.type = "button";
+      remove.addEventListener("click", () => {
+        ownSections = ownSections.filter((other) => other !== section);
+        saveOwnSections();
+      });
+      item.append(element("span", "", describe(section)), remove);
+      return item;
+    })
+  );
+}
+
+function addOwnSection(event) {
+  event.preventDefault();
+  const say = (text) => { $("own-message").textContent = text; };
+  const code = $("own-course").value.trim().toUpperCase().match(/^([A-Z]+)\s*(\d+)$/);
+  const days = checkedValues("own-day");
+  const start = toMinutes($("own-start").value);
+  const end = toMinutes($("own-end").value);
+  if (!code) return say("Write the course like CS 442.");
+  if (!days.length) return say("Pick at least one day.");
+  if (end <= start) return say("The class must end after it starts.");
+
+  const courseCode = `${code[1]} ${code[2]}`;
+  const id = `${code[1]}${code[2]}-${$("own-section").value.trim().toUpperCase()}`;
+  let section = ownSections.find((other) => other.id === id);
+  if (!section) {
+    section = { id, course_code: courseCode, instructor: "", meetings: [] };
+    ownSections.push(section);
+  }
+  section.meetings.push(...days.map((day) => ({ day, start, end })));
+  saveOwnSections();
+  document.querySelectorAll('input[name="own-day"]').forEach((i) => { i.checked = false; });
+  say(`Added ${id}.`);
 }
 
 function changeTerm() {
@@ -114,7 +182,8 @@ function drawGrid(schedule) {
 }
 
 function describe(section) {
-  const name = `${section.course_code}, section ${section.id}, ${section.instructor}`;
+  const instructor = section.instructor ? `, ${section.instructor}` : "";
+  const name = `${section.course_code}, section ${section.id}${instructor}`;
   if (!section.meetings.length) return `${name}: online`;
   const times = section.meetings
     .map((m) => `${m.day} ${formatTime(m.start)} to ${formatTime(m.end)}`)
@@ -154,6 +223,7 @@ async function findSchedules(event) {
         course_codes: courseCodes,
         sort_by: $("sort-by").value,
         term: $("term").value,
+        custom_sections: ownSections.filter((s) => courseCodes.includes(s.course_code)),
         constraints: {
           earliest_start: toMinutes($("earliest").value),
           latest_end: toMinutes($("latest").value),
@@ -196,6 +266,9 @@ async function findSchedules(event) {
 async function start() {
   DAYS.forEach((day) => addCheckbox($("days"), "day", day, day));
   $("term").addEventListener("change", changeTerm);
+  DAYS.forEach((day) => addCheckbox($("own-days"), "own-day", day, day));
+  showOwnSections();
+  $("own-form").addEventListener("submit", addOwnSection);
   $("form").addEventListener("submit", findSchedules);
   $("prev").addEventListener("click", () => { current--; showSchedule(); });
   $("next").addEventListener("click", () => { current++; showSchedule(); });

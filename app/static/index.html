@@ -8,6 +8,7 @@
 </head>
 <body>
   <main>
+    <div>
     <form id="form">
       <h1>Schedule planner</h1>
       <label class="semester">Semester
@@ -19,7 +20,7 @@
       <fieldset>
         <legend>Courses</legend>
         <div id="courses"></div>
-        <p class="note">Courses come from the 2026–2027 Stevens catalog. Meeting times are made-up samples, so check Workday before you register.</p>
+        <p class="note">Courses come from the 2026–2027 Stevens catalog. Meeting times are made-up samples until you add your own below.</p>
       </fieldset>
       <fieldset>
         <legend>Limits</legend>
@@ -41,6 +42,22 @@
       </fieldset>
       <button type="submit">Find schedules</button>
     </form>
+
+    <details>
+      <summary>Use your real class times</summary>
+      <form id="own-form">
+        <p class="note">Your times replace the samples for that course and stay in this browser. If a section also has a recitation or lab, add the same section again with the second time.</p>
+        <label class="row">Course <input type="text" id="own-course" placeholder="CS 442" required></label>
+        <label class="row">Section <input type="text" id="own-section" placeholder="A" maxlength="10" required></label>
+        <div id="own-days"></div>
+        <label class="row">Starts <input type="time" id="own-start" required></label>
+        <label class="row">Ends <input type="time" id="own-end" required></label>
+        <button type="submit">Add this time</button>
+        <p id="own-message" class="note" role="status"></p>
+        <ul id="own-list"></ul>
+      </form>
+    </details>
+    </div>
 
     <section id="results" aria-live="polite">
       <p id="message">Pick your courses, then find schedules that fit.</p>
