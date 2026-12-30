@@ -1,0 +1,56 @@
+import pytest
+from fastapi.testclient import TestClient
+
+from app.main import app
+
+
+@pytest.fixture
+def client(tmp_path, monkeypatch):
+    monkeypatch.setenv("PLANNER_DB", str(tmp_path / "test.db"))
+    with TestClient(app) as client:
+        yield client
+
+
+def test_lists_sample_courses(client):
+    courses = client.get("/api/courses").json()
+    assert {"code": "CS 310", "title": "Algorithms"} in courses
+
+
+def test_serves_the_page(client):
+    assert "Schedule planner" in client.get("/").text
+
+
+def test_unknown_course_is_404(client):
+    response = client.post("/api/schedules", json={"course_codes": ["XX 999"]})
+    assert response.status_code == 404
+
+
+@pytest.mark.parametrize("codes", [[], ["CS 201", "CS 201"]])
+def test_rejects_empty_or_duplicate_courses(client, codes):
+    response = client.post("/api/schedules", json={"course_codes": codes})
+    assert response.status_code == 422
+
+
+def test_reports_courses_blocked_by_constraints(client):
+    response = client.post(
+        "/api/schedules",
+        json={
+            "course_codes": ["CS 201", "CS 340"],
+            "constraints": {"earliest_start": 800},
+        },
+    )
+    assert response.json()["blocked_courses"] == ["CS 340"]
+
+
+# This one needs your scheduler to work.
+def test_returns_ranked_conflict_free_schedules(client):
+    response = client.post(
+        "/api/schedules", json={"course_codes": ["CS 201", "CS 310"]}
+    )
+    assert response.status_code == 200
+    body = response.json()
+    # 3 x 3 combinations, minus CS201-A with CS310-A, which overlap.
+    assert body["total_found"] == 8
+    assert body["truncated"] is False
+    order = [(s["days_on_campus"], s["gap_minutes"]) for s in body["schedules"]]
+    assert order == sorted(order)

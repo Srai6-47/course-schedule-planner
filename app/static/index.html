@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course Schedule Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <form id="form">
+      <h1>Schedule planner</h1>
+      <fieldset>
+        <legend>Courses</legend>
+        <div id="courses"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Limits</legend>
+        <label class="row">No class before <input type="time" id="earliest"></label>
+        <label class="row">No class after <input type="time" id="latest"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Keep free</legend>
+        <div id="days"></div>
+      </fieldset>
+      <button type="submit">Find schedules</button>
+    </form>
+
+    <section id="results" aria-live="polite">
+      <p id="message">Pick your courses, then find schedules that fit.</p>
+      <div id="viewer" hidden>
+        <header>
+          <button type="button" id="prev">Previous</button>
+          <div><strong id="position"></strong><br><span id="stats"></span></div>
+          <button type="button" id="next">Next</button>
+        </header>
+        <div id="grid"></div>
+        <ul id="sections"></ul>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
