@@ -61,6 +61,7 @@ class ScheduleRequest(BaseModel):
     term: Term
     course_codes: list[str] = Field(min_length=1, max_length=8)
     constraints: Constraints = Constraints()
+    sort_by: Literal["days", "gaps"] = "days"
 
     @field_validator("course_codes")
     @classmethod

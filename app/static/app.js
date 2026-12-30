@@ -152,6 +152,7 @@ async function findSchedules(event) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         course_codes: courseCodes,
+        sort_by: $("sort-by").value,
         term: $("term").value,
         constraints: {
           earliest_start: toMinutes($("earliest").value),

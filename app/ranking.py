@@ -44,7 +44,9 @@ def summarize(sections: list[Section]) -> RankedSchedule:
     )
 
 
-def rank(schedules: list[list[Section]]) -> list[RankedSchedule]:
-    """Best first: fewest days on campus, then least idle time."""
+def rank(schedules: list[list[Section]], sort_by: str = "days") -> list[RankedSchedule]:
+    """Best first, by fewest days on campus or by least idle time."""
     summaries = [summarize(sections) for sections in schedules]
+    if sort_by == "gaps":
+        return sorted(summaries, key=lambda s: (s.gap_minutes, s.days_on_campus))
     return sorted(summaries, key=lambda s: (s.days_on_campus, s.gap_minutes))

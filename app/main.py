@@ -68,7 +68,7 @@ def create_schedules(request: ScheduleRequest, conn: Database) -> ScheduleRespon
     truncated = len(found) > SEARCH_LIMIT
     found = found[:SEARCH_LIMIT]
     return ScheduleResponse(
-        schedules=rank(found)[:MAX_RETURNED],
+        schedules=rank(found, request.sort_by)[:MAX_RETURNED],
         total_found=len(found),
         truncated=truncated,
         blocked_courses=[],

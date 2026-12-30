@@ -49,3 +49,10 @@ def test_break_blocks_overlapping_classes_only():
     assert not is_allowed(section("A1", ("Mon", 690, 800)), lunch)
     assert is_allowed(section("A1", ("Mon", 660, 720)), lunch)
     assert is_allowed(section("A1", ("Mon", 780, 840)), lunch)
+
+
+def test_rank_by_gaps_puts_short_gaps_first():
+    two_days = [section("A1", ("Mon", 540, 600)), section("B1", ("Tue", 540, 600))]
+    one_day = [section("A2", ("Mon", 540, 600)), section("B2", ("Mon", 800, 860))]
+    assert rank([one_day, two_days], "gaps")[0].sections[0].id == "A1"
+    assert rank([one_day, two_days], "days")[0].sections[0].id == "A2"
